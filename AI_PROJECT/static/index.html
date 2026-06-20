@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approval Prediction System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-building-columns brand-icon"></i>
+                <h2>TrustFlow</h2>
+            </div>
+            <p class="brand-tagline">Loan Approval Decision Engine</p>
+            
+            <div class="system-status">
+                <div class="status-indicator">
+                    <span class="dot pulse"></span>
+                    <span class="status-text">System Online</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-chart-line"></i> Model Performance</h3>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-val">82.9%</span>
+                        <span class="metric-lbl">Accuracy</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-val">86.4%</span>
+                        <span class="metric-lbl">Precision</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-val">89.4%</span>
+                        <span class="metric-lbl">Recall</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-val">87.9%</span>
+                        <span class="metric-lbl">F1-Score</span>
+                    </div>
+                </div>
+                <div class="model-badge">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span id="model-name-badge">Logistic Regression</span>
+                </div>
+                <button id="retrainBtn" class="btn btn-secondary sidebar-action-btn">
+                    <i class="fa-solid fa-arrows-rotate" id="retrainSpinner"></i>
+                    <span id="retrainText">Retrain Model</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-circle-info"></i> Dataset Details</h3>
+                <ul class="dataset-details">
+                    <li><i class="fa-solid fa-database"></i> 614 Applications</li>
+                    <li><i class="fa-solid fa-sliders"></i> 11 Inputs Analyzed</li>
+                    <li><i class="fa-solid fa-balance-scale"></i> Balanced via SMOTE</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Loan Eligibility Predictor</h1>
+                <p>Fill out the application profile below to evaluate risk and generate eligibility reports.</p>
+            </header>
+
+            <!-- Tab Navigation -->
+            <nav class="tab-nav">
+                <button class="tab-btn active" data-tab="dashboard-tab">
+                    <i class="fa-solid fa-chart-pie"></i> Analytics Dashboard
+                </button>
+                <button class="tab-btn" data-tab="predictor-tab">
+                    <i class="fa-solid fa-calculator"></i> Predictor
+                </button>
+                <button class="tab-btn" data-tab="overview-tab">
+                    <i class="fa-solid fa-circle-info"></i> Overview
+                </button>
+            </nav>
+
+            <!-- Tab 0: Overview Content -->
+            <div id="overview-tab" class="tab-content hidden">
+                <div class="overview-grid">
+                    <!-- Welcome Card -->
+                    <div class="overview-detail-card">
+                        <h2>Welcome to TrustFlow</h2>
+                        <p>
+                            TrustFlow is an automated loan underwriting platform. Powered by machine learning algorithms, the system evaluates application risk profiles in real-time, helping financial institutions and applicants check loan eligibility instantly.
+                        </p>
+                    </div>
+
+                    <!-- Guide Grid -->
+                    <div class="features-guide-grid">
+                        <!-- Key Features -->
+                        <div class="overview-detail-card">
+                            <h3><i class="fa-solid fa-list-check"></i> Key Features</h3>
+                            <ul class="features-list">
+                                <li><strong>Real-time Evaluation:</strong> Sub-second inference and verdict calculations.</li>
+                                <li><strong>SMOTE Balanced:</strong> Trained on balanced profiles to eliminate model biases.</li>
+                                <li><strong>Statistical Confidence:</strong> Yields exact probability scores behind decisions.</li>
+                                <li><strong>Analytics Dashboard:</strong> Visualizes core training splits using interactive graphs.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Parameter Guide -->
+                        <div class="overview-detail-card">
+                            <h3><i class="fa-solid fa-circle-question"></i> Parameter Guide</h3>
+                            <div class="guide-scroll">
+                                <div class="guide-item">
+                                    <span class="guide-term">Credit History</span>
+                                    <span class="guide-desc">The critical parameter. Good Credit (1.0) means no unpaid balances; Poor Credit (0.0) indicates historical defaults.</span>
+                                </div>
+                                <div class="guide-item">
+                                    <span class="guide-term">Applicant Income</span>
+                                    <span class="guide-desc">Base monthly salary of the primary applicant (USD).</span>
+                                </div>
+                                <div class="guide-item">
+                                    <span class="guide-term">Co-applicant Income</span>
+                                    <span class="guide-desc">Monthly salary of the secondary applicant / co-signer.</span>
+                                </div>
+                                <div class="guide-item">
+                                    <span class="guide-term">Loan Amount</span>
+                                    <span class="guide-desc">Requested borrowing capital, units in Thousands (e.g. 120 = $120,000).</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Flowchart -->
+                    <div class="overview-detail-card">
+                        <h3><i class="fa-solid fa-gears"></i> Decision Pipeline Architecture</h3>
+                        <div class="pipeline-flow">
+                            <div class="flow-step">
+                                <span class="step-num">1</span>
+                                <span class="step-txt">Demographic & Financial Inputs</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right flow-arrow"></i>
+                            <div class="flow-step">
+                                <span class="step-num">2</span>
+                                <span class="step-txt">Median Imputation, Scale & Encode</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right flow-arrow"></i>
+                            <div class="flow-step">
+                                <span class="step-num">3</span>
+                                <span class="step-txt">Logistic Regression Classifier</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right flow-arrow"></i>
+                            <div class="flow-step">
+                                <span class="step-num">4</span>
+                                <span class="step-txt">Verdict & Probability Display</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Actions -->
+                    <div class="overview-actions">
+                        <button class="btn btn-primary start-predictor-btn" data-target="predictor-tab">
+                            <i class="fa-solid fa-arrow-right"></i> Start Eligibility Assessment
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 1: Predictor Content -->
+            <div id="predictor-tab" class="tab-content hidden">
+                    <div class="form-grid">
+                        <!-- Column 1 -->
+                        <div class="form-column">
+                            <div class="input-group">
+                                <label for="Gender"><i class="fa-solid fa-venus-mars"></i> Gender</label>
+                                <select id="Gender" name="Gender" required>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="Married"><i class="fa-solid fa-ring"></i> Married</label>
+                                <select id="Married" name="Married" required>
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="Dependents"><i class="fa-solid fa-users"></i> Dependents</label>
+                                <select id="Dependents" name="Dependents" required>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3+">3+</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="Education"><i class="fa-solid fa-graduation-cap"></i> Education</label>
+                                <select id="Education" name="Education" required>
+                                    <option value="Graduate">Graduate</option>
+                                    <option value="Not Graduate">Not Graduate</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Column 2 -->
+                        <div class="form-column">
+                            <div class="input-group">
+                                <label for="Self_Employed"><i class="fa-solid fa-briefcase"></i> Self Employed</label>
+                                <select id="Self_Employed" name="Self_Employed" required>
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="ApplicantIncome"><i class="fa-solid fa-wallet"></i> Applicant Income ($/mo)</label>
+                                <input type="number" id="ApplicantIncome" name="ApplicantIncome" min="0" placeholder="e.g. 5000" value="5000" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="CoapplicantIncome"><i class="fa-solid fa-handshake"></i> Co-applicant Income ($/mo)</label>
+                                <input type="number" id="CoapplicantIncome" name="CoapplicantIncome" min="0" placeholder="e.g. 1500" value="0" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="Credit_History"><i class="fa-solid fa-credit-card"></i> Credit History</label>
+                                <select id="Credit_History" name="Credit_History" required>
+                                    <option value="1.0">Good / No Debts</option>
+                                    <option value="0.0">Poor / Outstanding Debts</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Column 3 -->
+                        <div class="form-column">
+                            <div class="input-group">
+                                <label for="LoanAmount"><i class="fa-solid fa-money-check-dollar"></i> Loan Amount ($ Thousands)</label>
+                                <input type="number" id="LoanAmount" name="LoanAmount" min="1" placeholder="e.g. 150" value="120" required>
+                                <span class="input-hint">Value: 120 = $120,000</span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="Loan_Amount_Term"><i class="fa-solid fa-calendar-days"></i> Loan Term (Days)</label>
+                                <select id="Loan_Amount_Term" name="Loan_Amount_Term" required>
+                                    <option value="360">360 Days (30 Years)</option>
+                                    <option value="180">180 Days (15 Years)</option>
+                                    <option value="240">240 Days</option>
+                                    <option value="120">120 Days</option>
+                                    <option value="84">84 Days</option>
+                                    <option value="300">300 Days</option>
+                                    <option value="480">480 Days</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="Property_Area"><i class="fa-solid fa-map-location-dot"></i> Property Area</label>
+                                <select id="Property_Area" name="Property_Area" required>
+                                    <option value="Semiurban">Semiurban</option>
+                                    <option value="Urban">Urban</option>
+                                    <option value="Rural">Rural</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="predictBtn">
+                            <i class="fa-solid fa-circle-notch fa-spin btn-spinner" id="spinner"></i>
+                            <span id="btnText"><i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Application</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="resetBtn">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Results Panel -->
+                <section id="resultsSection" class="results-card hidden">
+                    <div class="results-header">
+                        <h2>Analysis Summary</h2>
+                        <span id="resultModelBadge" class="model-run-badge">Logistic Regression</span>
+                    </div>
+                    <div class="results-body">
+                        <div class="verdict-container">
+                            <div id="verdictIcon" class="verdict-icon"></div>
+                            <div class="verdict-details">
+                                <h3 id="verdictStatus">APPROVED</h3>
+                                <p id="verdictDesc">Application meets baseline underwriting criteria.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="confidence-container">
+                            <div class="confidence-header">
+                                <span>Statistical Confidence</span>
+                                <span id="confidenceValue">87.5%</span>
+                            </div>
+                            <div class="confidence-bar-outer">
+                                <div id="confidenceBar" class="confidence-bar-inner"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tab 2: Dashboard Content -->
+            <div id="dashboard-tab" class="tab-content">
+                <div class="dashboard-grid">
+                    <!-- Dashboard Header with Action -->
+                    <div class="dashboard-header">
+                        <h2>Analytics & Statistics</h2>
+                        <button class="btn btn-secondary start-predictor-btn compact-btn" data-target="predictor-tab">
+                            <i class="fa-solid fa-calculator"></i> Run Eligibility Test
+                        </button>
+                    </div>
+                    <!-- Cards Grid -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon"><i class="fa-solid fa-folder-open"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-num">614</span>
+                                <span class="kpi-lbl">Total Applications</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon approval-kpi"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-num">68.7%</span>
+                                <span class="kpi-lbl">Approval Rate</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon income-kpi"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-num">$5,403/mo</span>
+                                <span class="kpi-lbl">Average Income</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon loan-kpi"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-num">$146,412</span>
+                                <span class="kpi-lbl">Average Loan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts row -->
+                    <div class="charts-row">
+                        <div class="chart-container-card">
+                            <h3>Approval Split</h3>
+                            <div class="canvas-wrapper">
+                                <canvas id="approvalSplitChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container-card">
+                            <h3>Approval Rate by Credit History</h3>
+                            <div class="canvas-wrapper">
+                                <canvas id="creditHistoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-row">
+                        <div class="chart-container-card">
+                            <h3>Average Loan Amount by Education</h3>
+                            <div class="canvas-wrapper">
+                                <canvas id="educationChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container-card">
+                            <h3>Applications by Property Area</h3>
+                            <div class="canvas-wrapper">
+                                <canvas id="propertyAreaChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
