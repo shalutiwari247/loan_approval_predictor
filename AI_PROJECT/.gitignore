@@ -37,8 +37,8 @@ env/
 .env
 
 # Models and Data
-models/*.pkl
-data/*.csv
+# models/*.pkl
+# data/*.csv
 
 # IDEs and Editors
 .vscode/
